@@ -15,17 +15,19 @@ const DAYS = [
 const T = {
   logo: [0, 3.2],
   title: [3.2, 9.4],
-  dayLens: [7.0, 4.5, 4.5, 4.5, 4.8],
-  holidayLen: 3.2,
+  dayLens: [6.0, 4.5, 4.5, 4.5, 4.6],
+  holidayLen: 3.6,
+  feeLen: 7.0,
 };
-let t = T.title[1];
+T.fee = [T.title[1], T.title[1] + T.feeLen];
+let t = T.fee[1];
 const dayTimes = [];
 DAYS.forEach((d, i) => {
   if (d.date === '26') { T.holiday = [t, t + T.holidayLen]; t += T.holidayLen; }
   dayTimes.push([t, t + T.dayLens[i]]); t += T.dayLens[i];
 });
-T.notes = [t, t + 10.6]; t += 10.6;
-T.close = [t, t + 4.6]; t += 4.6;
+T.notes = [t, t + 11.8]; t += 11.8;
+T.close = [t, t + 5.6]; t += 5.6;
 const TOTAL = +t.toFixed(2);
 
 const icon = {
@@ -62,6 +64,16 @@ const titleScene = clip('s-title', T.title, 'scene', `
     <div class="card mini"><div class="mi">${icon.cal}</div><b>5</b><span>exam days</span></div>
     <div class="card mini"><div class="mi">${icon.pages}</div><b>2</b><span>papers a day</span></div>
     <div class="card mini"><div class="mi">${icon.clock}</div><b>8–1</b><span>school timing</span></div>
+  </div>`);
+
+const feeScene = clip('s-fee', T.fee, 'scene center', `
+  <div class="card fee-card">
+    <div class="fee-badge serif">₹</div>
+    <div class="eyebrow fee-eyebrow">IMPORTANT NOTICE FOR PARENTS</div>
+    <div class="fee-title serif">Fee Reminder</div>
+    <div class="fee-body">Please pay the school fee <b>up to November</b> before the exam starts.</div>
+    <div class="fee-hi">टेस्ट से पहले नवंबर तक की पूरी फ़ीस जमा करें</div>
+    <div class="chip gold fee-chip">${icon.cal}<span>Before 21 December</span></div>
   </div>`);
 
 const dayScenes = DAYS.map((d, i) => clip(`s-day${i}`, dayTimes[i], 'scene', `
@@ -104,10 +116,11 @@ const close = clip('s-close', T.close, 'scene center', `
   <div class="logo-disc sm"><img src="assets/logo_teal.png" alt=""></div>
   <div class="close-title serif">All the best,<br>students!</div>
   <div class="close-sub">Small Steps, Bright Futures</div>
+  <div class="close-fee">₹ Please pay fees up to November before 21 Dec</div>
   <div class="card contact"><span>Call / WhatsApp</span><b>+91 90652 36666</b><span class="ig">@alsufiaanschool</span></div>`);
 
 // progress bar (like a video player), visible through the exam days
-const progress = clip('prog', [T.title[1] - 1.2, T.notes[0]], 'prog-wrap', `
+const progress = clip('prog', [T.fee[1] - 1.2, T.notes[0]], 'prog-wrap', `
   <div class="card prog">
     <div class="pplay">${icon.play}</div>
     <div class="segs">${DAYS.map((d, i) => `<div class="seg" id="seg${i}"><div class="fill" id="fill${i}"></div><span id="lab${i}">${d.short} ${d.date}</span></div>`).join('')}</div>
@@ -139,8 +152,20 @@ add(`tl.fromTo('#s-title .chip', {opacity:0, scale:0.6}, {opacity:1, scale:1, du
 add(`tl.fromTo('#s-title .mini', {opacity:0, y:80}, {opacity:1, y:0, duration:0.6, ease:'back.out(1.4)', stagger:0.14}, ${ts + 1.6});`);
 exitScene('s-title', T.title[1] - 0.4);
 
+// fee reminder
+const fs0 = T.fee[0];
+add(`tl.fromTo('#s-fee .fee-card', {y:160, opacity:0, scale:0.9}, {y:0, opacity:1, scale:1, duration:0.7, ease:'back.out(1.4)'}, ${fs0 + 0.1});`);
+add(`tl.fromTo('#s-fee .fee-badge', {scale:0, rotation:-120}, {scale:1, rotation:0, duration:0.7, ease:'back.out(2.2)'}, ${fs0 + 0.4});`);
+add(`tl.fromTo('#s-fee .fee-title', {opacity:0, y:40}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${fs0 + 0.55});`);
+add(`tl.fromTo('#s-fee .fee-body', {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${fs0 + 0.85});`);
+add(`tl.fromTo('#s-fee .fee-hi', {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${fs0 + 1.15});`);
+add(`tl.fromTo('#s-fee .fee-chip', {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.6, ease:'back.out(2)'}, ${fs0 + 1.5});`);
+add(`tl.to('#s-fee .fee-body b', {backgroundColor:'#F5B70A', duration:0.3}, ${fs0 + 2.6});`);
+[0, 1, 2].forEach(k => add(`tl.to('#s-fee .fee-chip', {scale:1.08, duration:0.25, yoyo:true, repeat:1, ease:'sine.inOut'}, ${(fs0 + 3.0 + k * 1.1).toFixed(2)});`));
+exitScene('s-fee', T.fee[1] - 0.4);
+
 // progress bar
-const ps = T.title[1] - 1.2;
+const ps = T.fee[1] - 1.2;
 add(`tl.fromTo('#prog .prog', {y:160, opacity:0}, {y:0, opacity:1, duration:0.6, ease:'power3.out'}, ${ps + 0.1});`);
 add(`tl.to('#prog .prog', {y:160, opacity:0, duration:0.4, ease:'power2.in'}, ${T.notes[0] - 0.45});`);
 
@@ -165,7 +190,7 @@ exitScene('s-hol', T.holiday[1] - 0.35);
 const ns = T.notes[0];
 add(`tl.fromTo('#s-notes .notes-title', {opacity:0, y:40}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${ns + 0.1});`);
 // note cards land on the matching spoken phrase (syllabus card is not voiced)
-[0.4, 3.1, 4.8, 5.8, 6.8].forEach((o, k) => add(`tl.fromTo('#s-notes .note:nth-of-type(${k + 2})', {opacity:0, x:120}, {opacity:1, x:0, duration:0.55, ease:'power3.out'}, ${(ns + o).toFixed(2)});`));
+[0.4, 3.4, 5.1, 6.3, 7.8].forEach((o, k) => add(`tl.fromTo('#s-notes .note:nth-of-type(${k + 2})', {opacity:0, x:120}, {opacity:1, x:0, duration:0.55, ease:'power3.out'}, ${(ns + o).toFixed(2)});`));
 exitScene('s-notes', T.notes[1] - 0.4);
 
 // close
@@ -173,19 +198,20 @@ const cs = T.close[0];
 add(`tl.fromTo('#s-close .logo-disc', {scale:0.3, opacity:0}, {scale:1, opacity:1, duration:0.7, ease:'back.out(1.7)'}, ${cs + 0.1});`);
 add(`tl.fromTo('#s-close .close-title', {opacity:0, y:50}, {opacity:1, y:0, duration:0.7, ease:'power3.out'}, ${cs + 0.45});`);
 add(`tl.fromTo('#s-close .close-sub', {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${cs + 0.8});`);
+add(`tl.fromTo('#s-close .close-fee', {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:'back.out(2)'}, ${cs + 0.9});`);
 add(`tl.fromTo('#s-close .contact', {opacity:0, y:60}, {opacity:1, y:0, duration:0.6, ease:'back.out(1.5)'}, ${cs + 1.1});`);
 
 // ---- Hindi voiceover (ElevenLabs, assets/audio/vo/<key>.mp3) ----
-const VO = [['logo', T.logo[0] + 0.9], ['title', T.title[0] + 0.5],
+const VO = [['logo', T.logo[0] + 0.9], ['title', T.title[0] + 0.5], ['fee', T.fee[0] + 0.5],
   ...DAYS.map((d, i) => ['d' + d.date, dayTimes[i][0] + 0.35]),
   ['hol', T.holiday[0] + 0.3], ['notes', T.notes[0] + 0.5], ['close', T.close[0] + 0.9]];
 const voDur = JSON.parse(fs.readFileSync(__dirname + '/assets/audio/vo/durations.json', 'utf8'));
-const voTags = VO.map(([k, at]) => `<audio id="vo-${k}" class="clip" src="assets/audio/vo/${k}.mp3" data-start="${at.toFixed(2)}" data-duration="${voDur[k].toFixed(2)}" data-volume="0.62"></audio>`).join('\n');
+const voTags = VO.map(([k, at]) => `<audio id="vo-${k}" class="clip" src="assets/audio/vo/${k}.mp3" data-start="${at.toFixed(2)}" data-duration="${voDur[k].toFixed(2)}" data-volume="0.78"></audio>`).join('\n');
 const sfxEvents = {
-  whoosh: [T.title[0] + 0.05, T.title[1] - 0.4, ...dayTimes.map(d => d[0]), T.holiday[0], T.notes[0], T.close[0]].map(x => +x.toFixed(2)),
-  pop: [0.3, T.title[0] + 1.6, T.title[0] + 1.74, T.title[0] + 1.88, T.holiday[0] + 0.35,
+  whoosh: [T.title[0] + 0.05, T.fee[0], T.fee[1] - 0.4, ...dayTimes.map(d => d[0]), T.holiday[0], T.notes[0], T.close[0]].map(x => +x.toFixed(2)),
+  pop: [0.3, T.fee[0] + 0.45, T.fee[0] + 1.5, T.title[0] + 1.6, T.title[0] + 1.74, T.title[0] + 1.88, T.holiday[0] + 0.35,
     ...dayTimes.flatMap(([s0]) => [0, 1, 2, 3].map(k => s0 + 0.35 + 0.1 * k)),
-    ...[0.4, 3.1, 4.8, 5.8, 6.8].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
+    ...[0.4, 3.4, 5.1, 6.3, 7.8].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
   chime: [0.3, T.close[0] + 0.15],
 };
 fs.writeFileSync(__dirname + '/events.json', JSON.stringify(sfxEvents));
@@ -207,6 +233,7 @@ ${css}
 ${logoScene}
 ${header}
 ${titleScene}
+${feeScene}
 ${dayScenes}
 ${holiday}
 ${notes}
