@@ -14,7 +14,7 @@ const DAYS = [
 // ---- timing (seconds) ----
 const T = {
   logo: [0, 3.2],
-  title: [3.2, 9.4],
+  title: [3.2, 10.2],
   dayLens: [6.6, 4.5, 4.5, 4.5, 4.6],
   holidayLen: 3.6,
   feeLen: 7.0,
@@ -64,7 +64,8 @@ const titleScene = clip('s-title', T.title, 'scene', `
     <div class="card mini"><div class="mi">${icon.cal}</div><b>5</b><span>exam days</span></div>
     <div class="card mini"><div class="mi">${icon.pages}</div><b>2</b><span>papers a day</span></div>
     <div class="card mini"><div class="mi">${icon.clock}</div><b>8:30</b><span>AM to 1 PM</span></div>
-  </div>`);
+  </div>
+  <div class="card nursery"><div class="nx">✕</div><b>No exam for Nursery class</b></div>`);
 
 const feeScene = clip('s-fee', T.fee, 'scene center', `
   <div class="card fee-card">
@@ -150,6 +151,7 @@ add(`tl.fromTo('#s-title .big', {opacity:0, y:50}, {opacity:1, y:0, duration:0.7
 add(`tl.fromTo('#s-title .year', {opacity:0, y:30}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${ts + 0.95});`);
 add(`tl.fromTo('#s-title .chip', {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.6, ease:'back.out(2)'}, ${ts + 1.25});`);
 add(`tl.fromTo('#s-title .mini', {opacity:0, y:80}, {opacity:1, y:0, duration:0.6, ease:'back.out(1.4)', stagger:0.14}, ${ts + 1.6});`);
+add(`tl.fromTo('#s-title .nursery', {opacity:0, y:60, scale:0.9}, {opacity:1, y:0, scale:1, duration:0.55, ease:'back.out(1.8)'}, ${ts + 4.7});`);
 exitScene('s-title', T.title[1] - 0.4);
 
 // fee reminder
@@ -210,7 +212,7 @@ const voDur = JSON.parse(fs.readFileSync(__dirname + '/assets/audio/vo/durations
 const voTags = VO.map(([k, at]) => `<audio id="vo-${k}" class="clip" src="assets/audio/vo/${k}.mp3" data-start="${at.toFixed(2)}" data-duration="${voDur[k].toFixed(2)}" data-volume="0.78"></audio>`).join('\n');
 const sfxEvents = {
   whoosh: [T.title[0] + 0.05, T.fee[0], T.fee[1] - 0.4, ...dayTimes.map(d => d[0]), T.holiday[0], T.notes[0], T.close[0]].map(x => +x.toFixed(2)),
-  pop: [0.3, T.fee[0] + 0.45, T.fee[0] + 1.5, T.title[0] + 1.6, T.title[0] + 1.74, T.title[0] + 1.88, T.holiday[0] + 0.35,
+  pop: [0.3, T.title[0] + 4.7, T.fee[0] + 0.45, T.fee[0] + 1.5, T.title[0] + 1.6, T.title[0] + 1.74, T.title[0] + 1.88, T.holiday[0] + 0.35,
     ...dayTimes.flatMap(([s0]) => [0, 1, 2, 3].map(k => s0 + 0.35 + 0.1 * k)),
     ...[0.4, 3.6, 5.2, 7.4, 8.9].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
   chime: [0.3, T.close[0] + 0.15],
