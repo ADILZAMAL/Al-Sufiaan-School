@@ -15,7 +15,7 @@ const DAYS = [
 const T = {
   logo: [0, 3.2],
   title: [3.2, 9.4],
-  dayLens: [6.0, 4.5, 4.5, 4.5, 4.6],
+  dayLens: [6.6, 4.5, 4.5, 4.5, 4.6],
   holidayLen: 3.6,
   feeLen: 7.0,
 };
@@ -26,7 +26,7 @@ DAYS.forEach((d, i) => {
   if (d.date === '26') { T.holiday = [t, t + T.holidayLen]; t += T.holidayLen; }
   dayTimes.push([t, t + T.dayLens[i]]); t += T.dayLens[i];
 });
-T.notes = [t, t + 11.8]; t += 11.8;
+T.notes = [t, t + 12.8]; t += 12.8;
 T.close = [t, t + 5.6]; t += 5.6;
 const TOTAL = +t.toFixed(2);
 
@@ -63,7 +63,7 @@ const titleScene = clip('s-title', T.title, 'scene', `
   <div class="mini-row">
     <div class="card mini"><div class="mi">${icon.cal}</div><b>5</b><span>exam days</span></div>
     <div class="card mini"><div class="mi">${icon.pages}</div><b>2</b><span>papers a day</span></div>
-    <div class="card mini"><div class="mi">${icon.clock}</div><b>8–1</b><span>school timing</span></div>
+    <div class="card mini"><div class="mi">${icon.clock}</div><b>8:30</b><span>AM to 1 PM</span></div>
   </div>`);
 
 const feeScene = clip('s-fee', T.fee, 'scene center', `
@@ -101,9 +101,9 @@ const holiday = clip('s-hol', T.holiday, 'scene center', `
   </div>`);
 
 const NOTES = [
-  ['clock', 'School timing', '8:00 AM to 1:00 PM'],
+  ['clock', 'School timing', '8:30 AM to 1:00 PM'],
   ['pages', 'Two papers every day', '1 hour 30 minutes each'],
-  ['pencil', 'Bring your own stationery', 'Pencil, eraser, sharpener, scale, colours'],
+  ['pencil', 'Bring your own stationery', 'Pencil, eraser, sharpener, scale, colours, sketch pens'],
   ['book', 'Syllabus', 'Shared by the class teacher'],
   ['alert', 'No re-test', 'for students absent on a test day'],
 ];
@@ -190,7 +190,7 @@ exitScene('s-hol', T.holiday[1] - 0.35);
 const ns = T.notes[0];
 add(`tl.fromTo('#s-notes .notes-title', {opacity:0, y:40}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${ns + 0.1});`);
 // note cards land on the matching spoken phrase (syllabus card is not voiced)
-[0.4, 3.4, 5.1, 6.3, 7.8].forEach((o, k) => add(`tl.fromTo('#s-notes .note:nth-of-type(${k + 2})', {opacity:0, x:120}, {opacity:1, x:0, duration:0.55, ease:'power3.out'}, ${(ns + o).toFixed(2)});`));
+[0.4, 3.6, 5.2, 7.4, 8.9].forEach((o, k) => add(`tl.fromTo('#s-notes .note:nth-of-type(${k + 2})', {opacity:0, x:120}, {opacity:1, x:0, duration:0.55, ease:'power3.out'}, ${(ns + o).toFixed(2)});`));
 exitScene('s-notes', T.notes[1] - 0.4);
 
 // close
@@ -202,7 +202,8 @@ add(`tl.fromTo('#s-close .close-fee', {opacity:0, scale:0.6}, {opacity:1, scale:
 add(`tl.fromTo('#s-close .contact', {opacity:0, y:60}, {opacity:1, y:0, duration:0.6, ease:'back.out(1.5)'}, ${cs + 1.1});`);
 
 // ---- Hindi voiceover (ElevenLabs, assets/audio/vo/<key>.mp3) ----
-const VO = [['logo', T.logo[0] + 0.9], ['title', T.title[0] + 0.5], ['fee', T.fee[0] + 0.5],
+// no voice over the logo intro: the spoken school name sounded odd (Adil 2026-12-08)
+const VO = [['title', T.title[0] + 0.5], ['fee', T.fee[0] + 0.5],
   ...DAYS.map((d, i) => ['d' + d.date, dayTimes[i][0] + 0.35]),
   ['hol', T.holiday[0] + 0.3], ['notes', T.notes[0] + 0.5], ['close', T.close[0] + 0.9]];
 const voDur = JSON.parse(fs.readFileSync(__dirname + '/assets/audio/vo/durations.json', 'utf8'));
@@ -211,7 +212,7 @@ const sfxEvents = {
   whoosh: [T.title[0] + 0.05, T.fee[0], T.fee[1] - 0.4, ...dayTimes.map(d => d[0]), T.holiday[0], T.notes[0], T.close[0]].map(x => +x.toFixed(2)),
   pop: [0.3, T.fee[0] + 0.45, T.fee[0] + 1.5, T.title[0] + 1.6, T.title[0] + 1.74, T.title[0] + 1.88, T.holiday[0] + 0.35,
     ...dayTimes.flatMap(([s0]) => [0, 1, 2, 3].map(k => s0 + 0.35 + 0.1 * k)),
-    ...[0.4, 3.4, 5.1, 6.3, 7.8].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
+    ...[0.4, 3.6, 5.2, 7.4, 8.9].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
   chime: [0.3, T.close[0] + 0.15],
 };
 fs.writeFileSync(__dirname + '/events.json', JSON.stringify(sfxEvents));
