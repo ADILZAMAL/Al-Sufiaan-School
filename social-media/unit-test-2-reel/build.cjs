@@ -24,7 +24,7 @@ DAYS.forEach((d, i) => {
   if (d.date === '26') { T.holiday = [t, t + T.holidayLen]; t += T.holidayLen; }
   dayTimes.push([t, t + T.dayLens[i]]); t += T.dayLens[i];
 });
-T.notes = [t, t + 12.0]; t += 12.0;
+T.notes = [t, t + 10.6]; t += 10.6;
 T.close = [t, t + 4.6]; t += 4.6;
 const TOTAL = +t.toFixed(2);
 
@@ -165,7 +165,7 @@ exitScene('s-hol', T.holiday[1] - 0.35);
 const ns = T.notes[0];
 add(`tl.fromTo('#s-notes .notes-title', {opacity:0, y:40}, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, ${ns + 0.1});`);
 // note cards land on the matching spoken phrase (syllabus card is not voiced)
-[0.4, 3.9, 5.9, 7.0, 8.0].forEach((o, k) => add(`tl.fromTo('#s-notes .note:nth-of-type(${k + 2})', {opacity:0, x:120}, {opacity:1, x:0, duration:0.55, ease:'power3.out'}, ${(ns + o).toFixed(2)});`));
+[0.4, 3.1, 4.8, 5.8, 6.8].forEach((o, k) => add(`tl.fromTo('#s-notes .note:nth-of-type(${k + 2})', {opacity:0, x:120}, {opacity:1, x:0, duration:0.55, ease:'power3.out'}, ${(ns + o).toFixed(2)});`));
 exitScene('s-notes', T.notes[1] - 0.4);
 
 // close
@@ -180,12 +180,12 @@ const VO = [['logo', T.logo[0] + 0.9], ['title', T.title[0] + 0.5],
   ...DAYS.map((d, i) => ['d' + d.date, dayTimes[i][0] + 0.35]),
   ['hol', T.holiday[0] + 0.3], ['notes', T.notes[0] + 0.5], ['close', T.close[0] + 0.9]];
 const voDur = JSON.parse(fs.readFileSync(__dirname + '/assets/audio/vo/durations.json', 'utf8'));
-const voTags = VO.map(([k, at]) => `<audio id="vo-${k}" class="clip" src="assets/audio/vo/${k}.mp3" data-start="${at.toFixed(2)}" data-duration="${voDur[k].toFixed(2)}" data-volume="1"></audio>`).join('\n');
+const voTags = VO.map(([k, at]) => `<audio id="vo-${k}" class="clip" src="assets/audio/vo/${k}.mp3" data-start="${at.toFixed(2)}" data-duration="${voDur[k].toFixed(2)}" data-volume="0.62"></audio>`).join('\n');
 const sfxEvents = {
   whoosh: [T.title[0] + 0.05, T.title[1] - 0.4, ...dayTimes.map(d => d[0]), T.holiday[0], T.notes[0], T.close[0]].map(x => +x.toFixed(2)),
   pop: [0.3, T.title[0] + 1.6, T.title[0] + 1.74, T.title[0] + 1.88, T.holiday[0] + 0.35,
     ...dayTimes.flatMap(([s0]) => [0, 1, 2, 3].map(k => s0 + 0.35 + 0.1 * k)),
-    ...[0.4, 3.9, 5.9, 7.0, 8.0].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
+    ...[0.4, 3.1, 4.8, 5.8, 6.8].map(o => T.notes[0] + o), T.close[0] + 1.1].map(x => +x.toFixed(2)),
   chime: [0.3, T.close[0] + 0.15],
 };
 fs.writeFileSync(__dirname + '/events.json', JSON.stringify(sfxEvents));
