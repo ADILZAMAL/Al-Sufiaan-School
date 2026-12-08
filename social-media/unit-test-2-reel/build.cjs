@@ -202,8 +202,8 @@ add(`tl.fromTo('#s-close .close-fee', {opacity:0, scale:0.6}, {opacity:1, scale:
 add(`tl.fromTo('#s-close .contact', {opacity:0, y:60}, {opacity:1, y:0, duration:0.6, ease:'back.out(1.5)'}, ${cs + 1.1});`);
 
 // ---- Hindi voiceover (ElevenLabs, assets/audio/vo/<key>.mp3) ----
-// no voice over the logo intro: the spoken school name sounded odd (Adil 2026-12-08)
-const VO = [['title', T.title[0] + 0.5], ['fee', T.fee[0] + 0.5],
+// greeting over the logo; never voice the school name (Adil 2026-12-08)
+const VO = [['logo', T.logo[0] + 0.9], ['title', T.title[0] + 0.5], ['fee', T.fee[0] + 0.5],
   ...DAYS.map((d, i) => ['d' + d.date, dayTimes[i][0] + 0.35]),
   ['hol', T.holiday[0] + 0.3], ['notes', T.notes[0] + 0.5], ['close', T.close[0] + 0.9]];
 const voDur = JSON.parse(fs.readFileSync(__dirname + '/assets/audio/vo/durations.json', 'utf8'));
